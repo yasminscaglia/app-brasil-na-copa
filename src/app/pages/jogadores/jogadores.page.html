@@ -1,0 +1,49 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home-app" text="Voltar" aria-label="Voltar para home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Seleção Brasileira</ion-title>
+  </ion-toolbar>
+
+  <ion-toolbar>
+    <ion-searchbar
+      [(ngModel)]="busca"
+      (ionInput)="filtrar()"
+      placeholder="Buscar jogador..."
+      animated
+      aria-label="Buscar jogador">
+    </ion-searchbar>
+  </ion-toolbar>
+
+  <ion-toolbar>
+    <ion-segment [(ngModel)]="posicaoSelecionada" (ionChange)="filtrar()" aria-label="Filtrar por posição">
+      <ion-segment-button value="todos" aria-label="Todos os jogadores">
+        <ion-label>Todos</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="Goleiro" aria-label="Goleiros">
+        <ion-label>Goleiros</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="Zagueiro" aria-label="Defensores">
+        <ion-label>Defesa</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="Atacante" aria-label="Atacantes">
+        <ion-label>Ataque</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <ion-list role="list" aria-label="Lista de jogadores">
+    <ion-item *ngFor="let jogador of jogadoresFiltrados" role="listitem" [attr.aria-label]="jogador.nome + ', ' + jogador.posicao + ', ' + jogador.clube">
+      <div class="numero" slot="start" aria-hidden="true">{{ jogador.numero }}</div>
+      <ion-label>
+        <h2>{{ jogador.nome }}</h2>
+        <p>{{ jogador.posicao }} · {{ jogador.clube }}</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+</ion-content>

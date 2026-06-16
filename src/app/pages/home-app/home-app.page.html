@@ -1,0 +1,62 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Brasil na Copa 🇧🇷</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="sair()" aria-label="Sair do aplicativo">
+        <ion-icon name="log-out-outline" aria-hidden="true"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <div class="home-header" role="banner" aria-label="Próximo jogo do Brasil">
+    <h2>Olá, {{ nomeUsuario }}! 👋</h2>
+    <p>Próximo jogo do Brasil</p>
+
+    <div class="next-game" role="region" aria-label="Jogo Brasil vs Argentina em 18 de junho às 15h">
+      <div class="team">
+        <span class="flag" aria-hidden="true">🇧🇷</span>
+        <span class="nome">Brasil</span>
+      </div>
+      <div class="vs" aria-hidden="true">
+        <span>VS</span>
+        <small>19 Jun · 21h30</small>
+      </div>
+      <div class="team">
+        <span class="flag" aria-hidden="true">🇭🇹</span>
+        <span class="nome">Haiti</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="home-body" role="main">
+    <h3>O que deseja ver?</h3>
+
+    <div class="menu-grid" role="navigation" aria-label="Menu principal">
+
+      <div class="menu-card" (click)="irPara('/jogadores')" role="button" aria-label="Ver jogadores da seleção">
+        <ion-icon name="people-outline" aria-hidden="true"></ion-icon>
+        <span>Jogadores</span>
+      </div>
+
+      <div class="menu-card" (click)="irPara('/jogos')" role="button" aria-label="Ver jogos do Brasil">
+        <ion-icon name="football-outline" aria-hidden="true"></ion-icon>
+        <span>Jogos</span>
+      </div>
+
+      <div class="menu-card" (click)="irPara('/grupos')" role="button" aria-label="Ver grupos da Copa">
+        <ion-icon name="trophy-outline" aria-hidden="true"></ion-icon>
+        <span>Grupos</span>
+      </div>
+
+      <div class="menu-card destaque" (click)="irPara('/bolao')" role="button" aria-label="Acessar meu bolão">
+        <ion-icon name="ribbon-outline" aria-hidden="true"></ion-icon>
+        <span>Bolão</span>
+      </div>
+
+    </div>
+  </div>
+
+</ion-content>

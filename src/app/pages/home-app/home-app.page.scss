@@ -1,0 +1,123 @@
+ion-toolbar {
+  --background: #009c3b;
+  --color: #ffffff;
+
+  ion-icon {
+    color: #ffffff;
+    font-size: 22px;
+  }
+}
+
+ion-content {
+  --background: #f5f0e8;
+}
+
+.home-header {
+  background: #009c3b;
+  padding: 16px 20px 32px;
+
+  h2 {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 4px;
+  }
+
+  p {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 13px;
+    margin: 0 0 14px;
+  }
+
+  .next-game {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+
+    .team {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+
+      .flag {
+        font-size: 28px;
+      }
+
+      .name {
+        color: #ffffff;
+        font-size: 12px;
+        font-weight: 500;
+      }
+    }
+
+    .vs {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+
+      span {
+        color: #FFDF00;
+        font-size: 16px;
+        font-weight: 700;
+      }
+
+      small {
+        color: rgba(255, 255, 255, 0.65);
+        font-size: 11px;
+      }
+    }
+  }
+}
+
+.home-body {
+  background: #f5f0e8;
+  border-radius: 20px 20px 0 0;
+  padding: 20px 16px;
+  margin-top: -16px;
+
+  h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #002776;
+    margin: 0 0 14px;
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+
+    .menu-card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 20px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid #e8e0cc;
+      cursor: pointer;
+
+      ion-icon {
+        font-size: 28px;
+        color: #009c3b;
+      }
+
+      span {
+        font-size: 13px;
+        font-weight: 500;
+        color: #333;
+      }
+
+      &.destaque {
+        border: 2px solid #009c3b;
+      }
+    }
+  }
+}

@@ -1,0 +1,106 @@
+ion-toolbar {
+  --background: #009c3b;
+  --color: #ffffff;
+}
+
+ion-back-button {
+  --color: #ffffff;
+}
+
+ion-content {
+  --background: #f5f0e8;
+}
+
+.fase-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 16px 8px;
+
+  ion-icon {
+    font-size: 18px;
+    color: #009c3b;
+  }
+
+  span {
+    font-size: 14px;
+    font-weight: 600;
+    color: #002776;
+  }
+}
+
+ion-list {
+  background: transparent;
+  padding: 8px 12px;
+
+  ion-item {
+    --background: transparent;
+    --border-color: transparent;
+    --padding-start: 0;
+    --inner-padding-end: 0;
+    margin-bottom: 10px;
+
+    .jogo-card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 16px;
+      width: 100%;
+      border: 1px solid #e8e0cc;
+
+      .jogo-times {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 12px;
+
+        .time {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 4px;
+          flex: 1;
+
+          .flag {
+            font-size: 28px;
+          }
+
+          .nome {
+            font-size: 12px;
+            font-weight: 600;
+            color: #222;
+          }
+        }
+
+        .placar {
+          font-size: 22px;
+          font-weight: 700;
+          color: #002776;
+          text-align: center;
+          min-width: 60px;
+
+          .placar-pendente {
+            color: #009c3b;
+            font-size: 18px;
+          }
+        }
+      }
+
+      .jogo-info {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        ion-badge {
+          font-size: 11px;
+          padding: 4px 8px;
+          border-radius: 6px;
+        }
+
+        .data {
+          font-size: 12px;
+          color: #888;
+        }
+      }
+    }
+  }
+}

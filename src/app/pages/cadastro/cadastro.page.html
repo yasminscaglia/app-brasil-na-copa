@@ -1,0 +1,50 @@
+<ion-header>
+  <ion-toolbar color="success">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/login" text="Voltar" aria-label="Voltar para login"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Criar conta</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <div class="cadastro-hero" role="banner" aria-label="Tela de cadastro">
+    <span aria-hidden="true">🇧🇷</span>
+    <h1>Bem-vindo ao bolão!</h1>
+    <p>Crie sua conta e faça seus palpites</p>
+  </div>
+
+  <div class="cadastro-card" role="main">
+
+    <ion-item>
+      <ion-label position="floating">Nome completo</ion-label>
+      <ion-input type="text" [(ngModel)]="nome" placeholder="Seu nome" aria-label="Campo nome completo"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">E-mail</ion-label>
+      <ion-input type="email" [(ngModel)]="email" placeholder="seu@email.com" aria-label="Campo de e-mail"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Senha</ion-label>
+      <ion-input type="password" [(ngModel)]="senha" placeholder="••••••••" aria-label="Campo de senha"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Confirmar senha</ion-label>
+      <ion-input type="password" [(ngModel)]="confirmarSenha" placeholder="••••••••" aria-label="Campo confirmar senha"></ion-input>
+    </ion-item>
+
+    <ion-button expand="block" class="btn-cadastrar" (click)="cadastrar()" aria-label="Botão criar conta">
+      Criar conta
+    </ion-button>
+
+    <p class="link-login" (click)="irParaLogin()" role="button" aria-label="Link para voltar ao login">
+      Já tenho uma conta
+    </p>
+
+  </div>
+
+</ion-content>

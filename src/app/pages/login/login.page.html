@@ -1,0 +1,49 @@
+<ion-content [fullscreen]="true">
+
+  <div class="login-hero" role="banner" aria-label="Brasil na Copa - Tela de login">
+    <div class="diamond" aria-hidden="true">
+      <div class="diamond-inner">
+        <span>⚽</span>
+      </div>
+    </div>
+    <h1>Brasil na Copa</h1>
+    <p>Torça, acompanhe e aposte</p>
+  </div>
+
+  <div class="login-card" role="main">
+    <h2>Entrar na conta</h2>
+
+    <ion-item>
+      <ion-label position="floating">E-mail</ion-label>
+      <ion-input
+        type="email"
+        [(ngModel)]="email"
+        placeholder="seu@email.com"
+        aria-label="Campo de e-mail">
+      </ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Senha</ion-label>
+      <ion-input
+        type="password"
+        [(ngModel)]="senha"
+        placeholder="••••••••"
+        aria-label="Campo de senha">
+      </ion-input>
+    </ion-item>
+
+    <ion-button expand="block" class="btn-entrar" (click)="entrar()" aria-label="Botão entrar">
+      Entrar
+    </ion-button>
+
+    <ion-button expand="block" fill="outline" class="btn-cadastro" (click)="irParaCadastro()" aria-label="Botão criar conta">
+      Criar conta
+    </ion-button>
+
+    <p class="link-recuperar" (click)="irParaRecuperarSenha()" role="button" aria-label="Link para recuperar senha">
+      Esqueci minha senha
+    </p>
+  </div>
+
+</ion-content>

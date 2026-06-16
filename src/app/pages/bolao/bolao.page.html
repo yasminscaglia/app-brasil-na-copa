@@ -1,0 +1,113 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home-app" text="Voltar" aria-label="Voltar para home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Meu Bolão</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <div class="bolao-hero" role="banner" aria-label="Seção de palpites do bolão">
+    <ion-icon name="ribbon-outline" aria-hidden="true"></ion-icon>
+    <h2>Faça seus palpites!</h2>
+    <p>Acerte o placar e marque pontos</p>
+  </div>
+
+  <div class="palpites-container" role="main">
+
+    <div class="palpite-card" *ngFor="let palpite of palpites" role="region" [attr.aria-label]="'Palpite para Brasil vs ' + palpite.adversario">
+
+      <div class="palpite-times">
+        <div class="time">
+          <span class="flag" aria-hidden="true">🇧🇷</span>
+          <span class="nome">Brasil</span>
+        </div>
+
+        <div class="palpite-inputs" role="group" [attr.aria-label]="'Placar do jogo Brasil vs ' + palpite.adversario">
+          <ion-input
+            type="number"
+            [(ngModel)]="palpite.golsBrasil"
+            min="0"
+            max="20"
+            class="input-placar"
+            [attr.aria-label]="'Gols do Brasil contra ' + palpite.adversario">
+          </ion-input>
+          <span class="sep" aria-hidden="true">×</span>
+          <ion-input
+            type="number"
+            [(ngModel)]="palpite.golsAdversario"
+            min="0"
+            max="20"
+            class="input-placar"
+            [attr.aria-label]="'Gols do ' + palpite.adversario + ' contra o Brasil'">
+          </ion-input>
+        </div>
+
+        <div class="time">
+          <span class="flag" aria-hidden="true">{{ palpite.bandeira }}</span>
+          <span class="nome">{{ palpite.adversario }}</span>
+        </div>
+      </div>
+
+      <div class="palpite-footer">
+        <small>{{ palpite.data }}</small>
+        <ion-badge color="warning" [attr.aria-label]="'Fase: ' + palpite.fase">{{ palpite.fase }}</ion-badge>
+      </div>
+
+    </div>
+
+    <ion-button expand="block" class="btn-salvar" (click)="salvarPalpites()" aria-label="Salvar todos os palpites">
+      <ion-icon name="checkmark-circle-outline" slot="start" aria-hidden="true"></ion-icon>
+      Salvar palpites
+    </ion-button>
+
+    <!-- HISTÓRICO -->
+    <div class="historico-section" *ngIf="historico.length > 0" role="region" aria-label="Histórico de palpites">
+
+      <div class="historico-header">
+        <h3>Meus palpites salvos</h3>
+        <div class="total-pontos" aria-label="Total de pontos: {{ totalPontos }}">
+          <ion-icon name="star-outline" aria-hidden="true"></ion-icon>
+          <span>{{ totalPontos }} pts</span>
+        </div>
+      </div>
+
+      <div class="historico-card" *ngFor="let h of historico" [attr.aria-label]="'Palpite: Brasil ' + h.golsBrasil + ' x ' + h.golsAdversario + ' ' + h.adversario">
+
+        <div class="historico-times">
+          <div class="h-time">
+            <span aria-hidden="true">🇧🇷</span>
+            <small>Brasil</small>
+          </div>
+          <div class="h-placar">
+            <span class="palpite-placar">{{ h.golsBrasil }} × {{ h.golsAdversario }}</span>
+            <small class="placar-label">seu palpite</small>
+          </div>
+          <div class="h-time">
+            <span aria-hidden="true">{{ h.bandeira }}</span>
+            <small>{{ h.adversario }}</small>
+          </div>
+        </div>
+
+        <div class="historico-resultado" *ngIf="h.realizado">
+          <small>Resultado real: Brasil {{ h.golsBrasilReal }} × {{ h.golsAdversarioReal }} {{ h.adversario }}</small>
+          <ion-badge [color]="h.pontos === 3 ? 'success' : h.pontos === 1 ? 'warning' : 'danger'" [attr.aria-label]="h.pontos + ' pontos'">
+            {{ h.pontos === 3 ? '🎯 +3 pts' : h.pontos === 1 ? '👍 +1 pt' : '❌ 0 pts' }}
+          </ion-badge>
+        </div>
+
+        <div class="historico-resultado" *ngIf="!h.realizado">
+          <small>Jogo ainda não realizado</small>
+          <ion-badge color="medium">Aguardando</ion-badge>
+        </div>
+
+        <small class="h-data">{{ h.data }}</small>
+      </div>
+
+    </div>
+
+  </div>
+
+</ion-content>

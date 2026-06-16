@@ -1,0 +1,70 @@
+ion-toolbar {
+  --background: #009c3b;
+  --color: #ffffff;
+}
+
+ion-back-button {
+  --color: #ffffff;
+}
+
+ion-searchbar {
+  --background: rgba(255, 255, 255, 0.2);
+  --color: #ffffff;
+  --placeholder-color: rgba(255, 255, 255, 0.7);
+  --icon-color: rgba(255, 255, 255, 0.7);
+  --clear-button-color: #ffffff;
+}
+
+ion-segment {
+  --background: transparent;
+
+  ion-segment-button {
+    --color: rgba(255, 255, 255, 0.7);
+    --color-checked: #ffffff;
+    --indicator-color: #FFDF00;
+    font-size: 12px;
+  }
+}
+
+ion-content {
+  --background: #f5f0e8;
+}
+
+ion-list {
+  background: transparent;
+  padding: 12px;
+
+  ion-item {
+    --background: #ffffff;
+    --border-radius: 12px;
+    --border-color: transparent;
+    margin-bottom: 8px;
+    border-radius: 12px;
+    border: 1px solid #e8e0cc;
+
+    .numero {
+      width: 32px;
+      height: 32px;
+      background: #002776;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFDF00;
+      font-size: 12px;
+      font-weight: 700;
+      margin-right: 12px;
+    }
+
+    h2 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #222;
+    }
+
+    p {
+      font-size: 12px;
+      color: #888;
+    }
+  }
+}

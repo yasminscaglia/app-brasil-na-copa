@@ -1,0 +1,49 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home-app" text="Voltar" aria-label="Voltar para home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Jogos do Brasil</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <div class="fase-label" role="heading" aria-level="2">
+    <ion-icon name="football-outline" aria-hidden="true"></ion-icon>
+    <span>Fase de Grupos</span>
+  </div>
+
+  <ion-list role="list" aria-label="Lista de jogos do Brasil">
+    <ion-item *ngFor="let jogo of jogos" class="jogo-item" role="listitem" [attr.aria-label]="'Brasil vs ' + jogo.adversario + ' em ' + jogo.data">
+      <div class="jogo-card">
+
+        <div class="jogo-times">
+          <div class="time">
+            <span class="flag" aria-hidden="true">🇧🇷</span>
+            <span class="nome">Brasil</span>
+          </div>
+
+          <div class="placar" aria-label="Placar">
+            <span *ngIf="jogo.realizado">{{ jogo.golsBrasil }} × {{ jogo.golsAdversario }}</span>
+            <span *ngIf="!jogo.realizado" class="placar-pendente">VS</span>
+          </div>
+
+          <div class="time">
+            <span class="flag" aria-hidden="true">{{ jogo.bandeira }}</span>
+            <span class="nome">{{ jogo.adversario }}</span>
+          </div>
+        </div>
+
+        <div class="jogo-info">
+          <ion-badge [color]="jogo.realizado ? 'success' : 'medium'" [attr.aria-label]="jogo.realizado ? 'Jogo realizado' : 'Jogo agendado'">
+            {{ jogo.realizado ? 'Realizado' : 'Agendado' }}
+          </ion-badge>
+          <span class="data">{{ jogo.data }}</span>
+        </div>
+
+      </div>
+    </ion-item>
+  </ion-list>
+
+</ion-content>

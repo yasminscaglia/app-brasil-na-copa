@@ -1,0 +1,35 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/login" text="Voltar" aria-label="Voltar para login"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Recuperar senha</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <div class="recuperar-hero" role="banner" aria-label="Tela de recuperação de senha">
+    <div class="icone-lock" aria-hidden="true">🔒</div>
+    <h1>Esqueceu a senha?</h1>
+    <p>Digite seu e-mail e enviaremos as instruções para redefinir sua senha</p>
+  </div>
+
+  <div class="recuperar-card" role="main">
+
+    <ion-item>
+      <ion-label position="floating">E-mail</ion-label>
+      <ion-input type="email" [(ngModel)]="email" placeholder="seu@email.com" aria-label="Campo de e-mail"></ion-input>
+    </ion-item>
+
+    <ion-button expand="block" class="btn-enviar" (click)="enviar()" aria-label="Botão enviar instruções">
+      Enviar instruções
+    </ion-button>
+
+    <p class="link-login" (click)="irParaLogin()" role="button" aria-label="Link para voltar ao login">
+      Voltar para o login
+    </p>
+
+  </div>
+
+</ion-content>

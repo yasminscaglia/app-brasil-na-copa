@@ -1,0 +1,242 @@
+ion-toolbar {
+  --background: #002776;
+  --color: #ffffff;
+}
+
+ion-back-button {
+  --color: #ffffff;
+}
+
+ion-content {
+  --background: #f5f0e8;
+}
+
+.bolao-hero {
+  background: #002776;
+  padding: 24px 20px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+
+  ion-icon {
+    font-size: 40px;
+    color: #FFDF00;
+  }
+
+  h2 {
+    color: #FFDF00;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 13px;
+    margin: 0;
+  }
+}
+
+.palpites-container {
+  padding: 16px 12px;
+
+  .palpite-card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 12px;
+    border: 1px solid #e8e0cc;
+
+    .palpite-times {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+
+      .time {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        flex: 1;
+
+        .flag {
+          font-size: 28px;
+        }
+
+        .nome {
+          font-size: 12px;
+          font-weight: 600;
+          color: #222;
+        }
+      }
+
+      .palpite-inputs {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+
+        .input-placar {
+          width: 48px;
+          height: 48px;
+          background: #009c3b;
+          border-radius: 10px;
+          text-align: center;
+          font-size: 20px;
+          font-weight: 700;
+          color: #ffffff;
+          --color: #ffffff;
+          --placeholder-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .sep {
+          font-size: 18px;
+          font-weight: 700;
+          color: #999;
+        }
+      }
+    }
+
+    .palpite-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      small {
+        font-size: 11px;
+        color: #999;
+      }
+
+      ion-badge {
+        font-size: 10px;
+        padding: 3px 8px;
+        border-radius: 6px;
+      }
+    }
+  }
+
+  .btn-salvar {
+    --background: #FFDF00;
+    --color: #002776;
+    --border-radius: 12px;
+    margin-top: 8px;
+    font-weight: 700;
+    font-size: 15px;
+  }
+}
+
+.historico-section {
+  margin-top: 24px;
+
+  .historico-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+
+    h3 {
+      font-size: 15px;
+      font-weight: 600;
+      color: #002776;
+      margin: 0;
+    }
+
+    .total-pontos {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: #FFDF00;
+      padding: 4px 10px;
+      border-radius: 20px;
+
+      ion-icon {
+        font-size: 14px;
+        color: #002776;
+      }
+
+      span {
+        font-size: 13px;
+        font-weight: 700;
+        color: #002776;
+      }
+    }
+  }
+
+  .historico-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 8px;
+    border: 1px solid #e8e0cc;
+
+    .historico-times {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+
+      .h-time {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        flex: 1;
+
+        span {
+          font-size: 22px;
+        }
+
+        small {
+          font-size: 11px;
+          color: #555;
+          font-weight: 500;
+        }
+      }
+
+      .h-placar {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        min-width: 60px;
+
+        .palpite-placar {
+          font-size: 18px;
+          font-weight: 700;
+          color: #002776;
+        }
+
+        .placar-label {
+          font-size: 9px;
+          color: #aaa;
+        }
+      }
+    }
+
+    .historico-resultado {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+
+      small {
+        font-size: 11px;
+        color: #777;
+      }
+
+      ion-badge {
+        font-size: 11px;
+        padding: 4px 8px;
+        border-radius: 6px;
+      }
+    }
+
+    .h-data {
+      font-size: 11px;
+      color: #999;
+      display: block;
+      text-align: center;
+    }
+  }
+}

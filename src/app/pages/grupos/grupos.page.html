@@ -1,0 +1,53 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home-app" text="Voltar" aria-label="Voltar para home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Fase de Grupos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <div class="grupos-container" role="main">
+
+    <div class="grupo-card" *ngFor="let grupo of grupos" role="region" [attr.aria-label]="grupo.nome">
+
+      <div class="grupo-header" role="heading" aria-level="2">
+        <ion-icon name="trophy-outline" aria-hidden="true"></ion-icon>
+        <span>{{ grupo.nome }}</span>
+      </div>
+
+      <table class="grupo-table" role="table" [attr.aria-label]="'Classificação do ' + grupo.nome">
+        <thead>
+          <tr role="row">
+            <th class="col-pais" role="columnheader" scope="col">Seleção</th>
+            <th role="columnheader" scope="col">J</th>
+            <th role="columnheader" scope="col">V</th>
+            <th role="columnheader" scope="col">PT</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let time of grupo.times; let i = index" role="row" [attr.aria-label]="time.pais + ', ' + time.pontos + ' pontos'">
+            <td class="col-pais" role="cell">
+              <span class="qual-bar" [class.classificado]="i < 2" [attr.aria-label]="i < 2 ? 'Classificado' : 'Eliminado'"></span>
+              <span class="bandeira" aria-hidden="true">{{ time.bandeira }}</span>
+              <span class="pais-nome">{{ time.pais }}</span>
+            </td>
+            <td role="cell">{{ time.jogos }}</td>
+            <td role="cell">{{ time.vitorias }}</td>
+            <td class="pontos" role="cell">{{ time.pontos }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="legenda" role="note" aria-label="Legenda: barra verde indica classificado">
+        <span class="qual-bar classificado" aria-hidden="true"></span>
+        <small>Classificado</small>
+      </div>
+
+    </div>
+
+  </div>
+
+</ion-content>

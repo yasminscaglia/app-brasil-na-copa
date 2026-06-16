@@ -1,0 +1,131 @@
+ion-toolbar {
+  --background: #FFDF00;
+  --color: #002776;
+}
+
+ion-back-button {
+  --color: #002776;
+}
+
+ion-content {
+  --background: #f5f0e8;
+}
+
+.grupos-container {
+  padding: 12px;
+
+  .grupo-card {
+    background: #ffffff;
+    border-radius: 14px;
+    margin-bottom: 14px;
+    overflow: hidden;
+    border: 1px solid #e8e0cc;
+
+    .grupo-header {
+      background: #002776;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      ion-icon {
+        color: #FFDF00;
+        font-size: 16px;
+      }
+
+      span {
+        color: #FFDF00;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+      }
+    }
+
+    .grupo-table {
+      width: 100%;
+      border-collapse: collapse;
+
+      thead tr th {
+        font-size: 11px;
+        color: #999;
+        font-weight: 500;
+        padding: 8px 10px;
+        text-align: center;
+        border-bottom: 1px solid #f0f0f0;
+
+        &.col-pais {
+          text-align: left;
+        }
+      }
+
+      tbody tr {
+        border-bottom: 1px solid #f7f7f7;
+
+        &:last-child {
+          border-bottom: none;
+        }
+
+        td {
+          font-size: 13px;
+          color: #333;
+          padding: 8px 10px;
+          text-align: center;
+
+          &.col-pais {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            text-align: left;
+          }
+
+          &.pontos {
+            color: #009c3b;
+            font-weight: 700;
+          }
+
+          .qual-bar {
+            width: 4px;
+            height: 18px;
+            border-radius: 2px;
+            background: #dddddd;
+            display: inline-block;
+            flex-shrink: 0;
+
+            &.classificado {
+              background: #009c3b;
+            }
+          }
+
+          .bandeira {
+            font-size: 16px;
+          }
+
+          .pais-nome {
+            font-size: 13px;
+            font-weight: 500;
+          }
+        }
+      }
+    }
+
+    .legenda {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-top: 1px solid #f0f0f0;
+
+      .qual-bar {
+        width: 4px;
+        height: 14px;
+        border-radius: 2px;
+        display: inline-block;
+      }
+
+      small {
+        font-size: 11px;
+        color: #999;
+      }
+    }
+  }
+}
